@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Katalog blogów ogólnotematycznych – dark</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --bg-main: #05060a;
+            --bg-card: #11131b;
+            --bg-card-soft: #171927;
+            --text-main: #e7e7f0;
+            --text-muted: #9a9cb5;
+            --accent: #3fa9ff;
+            --accent-soft: rgba(63,169,255,0.16);
+            --border-subtle: #232635;
+            --danger: #ff5c7a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #161925 0, #05060a 45%, #020308 100%);
+            color: var(--text-main);
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 32px 16px;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 1120px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(63,169,255,0.03));
+            border-radius: 18px;
+            border: 1px solid rgba(255,255,255,0.04);
+            box-shadow:
+                0 18px 60px rgba(0,0,0,0.7),
+                0 0 0 1px rgba(255,255,255,0.02);
+            padding: 28px 22px 26px;
+            backdrop-filter: blur(16px);
+        }
+
+        @media (min-width: 768px) {
+            .page {
+                padding: 34px 32px 32px;
+            }
+        }
+
+        .header {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 22px;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .eyebrow-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: var(--accent);
+            box-shadow: 0 0 10px rgba(63,169,255,0.9);
+        }
+
+        h1 {
+            font-size: clamp(26px, 3vw, 30px);
+            margin: 0;
+            letter-spacing: 0.02em;
+        }
+
+        .subtitle {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-muted);
+            max-width: 720px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 860px) {
+            .layout {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        .card {
+            background: radial-gradient(circle at top left, rgba(63,169,255,0.08), transparent 55%),
+                        radial-gradient(circle at bottom right, rgba(255,255,255,0.03), transparent 60%),
+                        var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border-subtle);
+            padding: 18px 18px 14px;
+        }
+
+        .card + .card {
+            margin-top: 14px;
+        }
+
+        .card h2 {
+            font-size: 17px;
+            margin: 0 0 10px;
+        }
+
+        .card p {
+            margin: 0 0 10px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .pill {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 4px 10px;
+            background: rgba(5,6,10,0.7);
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .pill--accent {
+            border-color: var(--accent-soft);
+            background: radial-gradient(circle at top left, rgba(63,169,255,0.35), rgba(63,169,255,0.06));
+            color: var(--text-main);
+        }
+
+        .pill-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: var(--accent);
+            margin-right: 6px;
+        }
+
+        .domains-card {
+            background: radial-gradient(circle at top, rgba(63,169,255,0.06), transparent 55%),
+                        var(--bg-card-soft);
+            padding: 16px 16px 14px;
+            border-radius: 16px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .domains-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .domains-header h2 {
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .domains-counter {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .domains-note {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin: 6px 0 10px;
+        }
+
+        .domains-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            max-height: 460px;
+            overflow: auto;
+            border-radius: 12px;
+            background: radial-gradient(circle at top, rgba(255,255,255,0.02), transparent 55%);
+        }
+
+        .domains-list li {
+            border-top: 1px solid rgba(255,255,255,0.02);
+        }
+
+        .domains-list li:first-child {
+            border-top: none;
+        }
+
+        .domain-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 9px;
+            font-size: 13px;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .domain-link span {
+            opacity: 0.84;
+        }
+
+        .domain-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            flex-shrink: 0;
+        }
+
+        .domain-host {
+            font-variant-numeric: tabular-nums;
+            font-feature-settings: "tnum" 1;
+        }
+
+        .domain-link:hover {
+            background: radial-gradient(circle at left, rgba(63,169,255,0.25), rgba(63,169,255,0.04));
+            transform: translateX(1px);
+            box-shadow: 0 0 0 1px rgba(63,169,255,0.35);
+        }
+
+        .domain-link:active {
+            transform: translateX(0);
+            box-shadow: 0 0 0 1px rgba(63,169,255,0.4), 0 0 0 4px rgba(63,169,255,0.16);
+        }
+
+        a {
+            color: var(--accent);
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .footer {
+            margin-top: 18px;
+            padding-top: 10px;
+            border-top: 1px dashed rgba(255,255,255,0.08);
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 11px;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+        }
+
+        .footer span strong {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .footer-badge {
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <header class="header">
+        <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            KATALOG BLOGÓW OGÓLNOTEMATYCZNYCH
+        </div>
+        <h1>Mapa różnorodnych blogów w jednym miejscu</h1>
+        <p class="subtitle">
+            Poniżej znajdziesz listę domen, na których mogą działać blogi ogólnotematyczne, serwisy z poradami
+            oraz strony lifestyle. To dobry punkt startowy, jeśli szukasz inspiracji, chcesz analizować treści
+            albo planujesz stworzyć własny projekt.
+        </p>
+    </header>
+
+    <main class="layout">
+        <section>
+            <article class="card">
+                <h2>Dlaczego ogólnotematyczne blogi wciąż mają sens?</h2>
+                <p>
+                    W czasach krótkich filmików i ekspresowych treści wiele osób zakłada, że blogowanie ma już swoje
+                    najlepsze lata za sobą. Tymczasem ogólnotematyczne blogi radzą sobie całkiem dobrze – zmienił się
+                    tylko sposób ich wykorzystania. Zamiast być prostym internetowym pamiętnikiem, stają się hubem
+                    treści wokół konkretnej osoby, marki lub społeczności. Tu trafiają dłuższe teksty, do których
+                    można wracać, linkować je w social media i rozszerzać je o aktualizacje, gdy pojawią się nowe dane.
+                </p>
+                <p>
+                    Na jednym blogu mogą się spotkać tematy pozornie od siebie odległe: praca zdalna, organizacja
+                    domowa, recenzje sprzętu, przemyślenia o edukacji, a obok tego relacje z podróży i refleksje o
+                    zdrowiu psychicznym. To wszystko składa się na spójny obraz życia autora. Czytelnik nie przychodzi
+                    już wyłącznie po suche informacje – szuka historii, tonu głosu i sposobu patrzenia na świat.
+                </p>
+                <p>
+                    Ogromnym atutem blogów ogólnotematycznych jest też to, że nie wymagają idealnego planu od pierwszego
+                    dnia. Można zacząć od kilku prostych wpisów, spokojnie testować style, eksperymentować z działami,
+                    a dopiero później zdecydować, czy warto skręcić w stronę węższej specjalizacji. Dzięki temu blog
+                    staje się przestrzenią do uczenia się – zarówno pisania, jak i pracy z odbiorcą.
+                </p>
+            </article>
+
+            <article class="card">
+                <h2>Blog jako centrum Twojej obecności w sieci</h2>
+                <p>
+                    Dobrze prowadzony blog ogólnotematyczny może pełnić rolę centrum dowodzenia całej aktywności
+                    online. Posty publikowane w mediach społecznościowych szybko spływają w dół osi czasu, natomiast
+                    wpis na blogu ma szansę żyć miesiącami, a nawet latami. Można go odświeżać, dopisywać aktualne dane,
+                    podmieniać zrzuty ekranu, dodawać nowe przykłady albo sekcję z najczęstszymi pytaniami czytelników.
+                </p>
+                <p>
+                    To właśnie blog jest miejscem, w którym można na spokojnie wyjaśnić złożony temat: opisać proces
+                    tworzenia projektu, zestawić narzędzia, porównać różne podejścia czy pokazać kulisy pracy. Taka
+                    forma treści pozwala budować zaufanie – widać, że autor naprawdę zna się na tym, o czym pisze, a nie
+                    tylko powtarza hasła zasłyszane w sieci. Dla marek firmowych blog bywa idealnym narzędziem do
+                    edukowania klientów oraz pokazania ludzkiej strony biznesu.
+                </p>
+                <p>
+                    Z biegiem czasu ogólnotematyczny blog może zostać rozbudowany o newsletter, strefę z dodatkowymi
+                    materiałami do pobrania, mini biblioteczkę linków czy sekcję case studies. W ten sposób powstaje
+                    ekosystem treści, który pracuje na reputację autora niezależnie od algorytmów serwisów
+                    społecznościowych.
+                </p>
+                <div class="pill-row">
+                    <div class="pill pill--accent"><span class="pill-dot"></span>Blog jako baza wiedzy</div>
+                    <div class="pill">dłuższe formaty</div>
+                    <div class="pill">archiwum projektów</div>
+                </div>
+            </article>
+
+            <article class="card">
+                <h2>Co wyróżnia wartościowe blogi ogólnotematyczne?</h2>
+                <p>
+                    Nie każdy blog z mieszanką tematów automatycznie staje się ciekawy. Te, które przyciągają ludzi na
+                    dłużej, mają kilka wspólnych cech. Po pierwsze – konsekwencja w sposobie mówienia. Można zmieniać
+                    dziedziny, ale styl autora pozostaje rozpoznawalny: charakterystyczne poczucie humoru,
+                    konkretność, dbałość o przykłady czy odrobina autoironii. Z czasem to właśnie ten styl staje się
+                    znakiem rozpoznawczym bardziej niż sama tematyka.
+                </p>
+                <p>
+                    Po drugie – dbałość o doświadczenie czytelnika. Wygodna czcionka, przejrzysta nawigacja, logiczne
+                    kategorie i brak agresywnych wyskakujących okienek sprawiają, że chce się zostać na stronie
+                    dłużej. Idealny wpis nie tylko odpowiada na pytanie, ale prowadzi użytkownika dalej: do powiązanych
+                    artykułów, listy narzędzi, polecanych źródeł czy plików, które można pobrać.
+                </p>
+                <p>
+                    Po trzecie – uczciwość wobec odbiorcy. Jeżeli pojawiają się treści komercyjne, są wyraźnie
+                    oznaczone. Rekomendacje bazują na realnym doświadczeniu autora, a nie tylko na tabelce z
+                    wynagrodzeniem. W efekcie nawet sponsorowany wpis może być wartościowy i chętnie czytany, o ile
+                    rozwiązuje konkretny problem lub pokazuje coś użytecznego krok po kroku.
+                </p>
+            </article>
+
+            <article class="card">
+                <h2>Jak wykorzystać taki katalog domen?</h2>
+                <p>
+                    Lista domen, taka jak ta poniżej, może pełnić różne role. Dla jednych będzie zbiorem miejsc, które
+                    warto odwiedzić w poszukiwaniu pomysłów na własne treści. Dla innych – materiałem do analizy
+                    widoczności w wyszukiwarkach lub przykładem, jak różne branże podchodzą do prowadzenia bloga.
+                    Każda z tych domen może reprezentować inny etap rozwoju projektu: od świeżo startującej strony,
+                    po rozbudowany serwis z wieloma podstronami i stałą społecznością.
+                </p>
+                <p>
+                    Możesz potraktować ten katalog jak inspirację do tworzenia własnego miejsca w sieci. Zwróć uwagę,
+                    jak zbudowane są adresy, jakie słowa kluczowe pojawiają się w nazwach oraz jak różnorodna może być
+                    tematyka, nawet przy bardzo podobnej konstrukcji domeny. To dobry punkt wyjścia do burzy mózgów nad
+                    własnym brandem, strukturą kategorii czy sposobem łączenia treści eksperckich z bardziej luźnymi
+                    wpisami lifestyle.
+                </p>
+            </article>
+        </section>
+
+        <aside>
+            <section class="domains-card">
+                <div class="domains-header">
+                    <h2>Lista domen</h2>
+                    <span class="domains-counter">Razem: 96 domen</span>
+                </div>
+                <p class="domains-note">
+                    Kliknij w dowolną domenę, aby przejść na stronę. Pamiętaj, że zawartość poszczególnych serwisów
+                    może się zmieniać w czasie – traktuj tę listę jako punkt wyjścia do własnych odkryć.
+                </p>
+                <ul class="domains-list">
+                    <li><a class="domain-link" href="https://zacznijodnowa.com.pl"><span class="domain-dot"></span><span class="domain-host">zacznijodnowa.com.pl</span></a></li>
+                    <li><a class="domain-link" href="https://seoaloha.pl"><span class="domain-dot"></span><span class="domain-host">seoaloha.pl</span></a></li>
+                    <li><a class="domain-link" href="https://reklamoweforum.pl"><span class="domain-dot"></span><span class="domain-host">reklamoweforum.pl</span></a></li>
+                    <li><a class="domain-link" href="https://jaroslaw-wrobel.pl"><span class="domain-dot"></span><span class="domain-host">jaroslaw-wrobel.pl</span></a></li>
+                    <li><a class="domain-link" href="https://i-strony.pl"><span class="domain-dot"></span><span class="domain-host">i-strony.pl</span></a></li>
+                    <li><a class="domain-link" href="https://restrukturyzacja24.com.pl"><span class="domain-dot"></span><span class="domain-host">restrukturyzacja24.com.pl</span></a></li>
+                    <li><a class="domain-link" href="https://mikolajpleszkun.cfolks.pl"><span class="domain-dot"></span><span class="domain-host">mikolajpleszkun.cfolks.pl</span></a></li>
+                    <li><a class="domain-link" href="https://zuzidieta.pl"><span class="domain-dot"></span><span class="domain-host">zuzidieta.pl</span></a></li>
+                    <li><a class="domain-link" href="https://zglosszkodezocsprawcy.pl"><span class="domain-dot"></span><span class="domain-host">zglosszkodezocsprawcy.pl</span></a></li>
+                    <li><a class="domain-link" href="https://seocherry.pl"><span class="domain-dot"></span><span class="domain-host">seocherry.pl</span></a></li>
+                    <li><a class="domain-link" href="https://djrudy.pl"><span class="domain-dot"></span><span class="domain-host">djrudy.pl</span></a></li>
+                    <li><a class="domain-link" href="https://autoskupsamochodowwroclaw.pl"><span class="domain-dot"></span><span class="domain-host">autoskupsamochodowwroclaw.pl</span></a></li>
+                    <li><a class="domain-link" href="https://seo-design.pl"><span class="domain-dot"></span><span class="domain-host">seo-design.pl</span></a></li>
+                    <li><a class="domain-link" href="https://xane.pl"><span class="domain-dot"></span><span class="domain-host">xane.pl</span></a></li>
+                    <li><a class="domain-link" href="https://innocomm.pl"><span class="domain-dot"></span><span class="domain-host">innocomm.pl</span></a></li>
+                    <li><a class="domain-link" href="https://agradom.pl"><span class="domain-dot"></span><span class="domain-host">agradom.pl</span></a></li>
+                    <li><a class="domain-link" href="https://dom-wnetrza.pl"><span class="domain-dot"></span><span class="domain-host">dom-wnetrza.pl</span></a></li>
+                    <li><a class="domain-link" href="https://domo-kracja.pl"><span class="domain-dot"></span><span class="domain-host">domo-kracja.pl</span></a></li>
+                    <li><a class="domain-link" href="https://domowenastroje.pl"><span class="domain-dot"></span><span class="domain-host">domowenastroje.pl</span></a></li>
+                    <li><a class="domain-link" href="https://goldenrose-styl.pl"><span class="domain-dot"></span><span class="domain-host">goldenrose-styl.pl</span></a></li>
+                    <li><a class="domain-link" href="https://ltdesigns.pl"><span class="domain-dot"></span><span class="domain-host">ltdesigns.pl</span></a></li>
+                    <li><a class="domain-link" href="https://mabbud.pl"><span class="domain-dot"></span><span class="domain-host">mabbud.pl</span></a></li>
+                    <li><a class="domain-link" href="https://naszetekstylia.pl"><span class="domain-dot"></span><span class="domain-host">naszetekstylia.pl</span></a></li>
+                    <li><a class="domain-link" href="https://nene-design.pl"><span class="domain-dot"></span><span class="domain-host">nene-design.pl</span></a></li>
+                    <li><a class="domain-link" href="https://spokojny-dom.pl"><span class="domain-dot"></span><span class="domain-host">spokojny-dom.pl</span></a></li>
+                    <li><a class="domain-link" href="https://prywatyzacja.edu.pl"><span class="domain-dot"></span><span class="domain-host">prywatyzacja.edu.pl</span></a></li>
+                    <li><a class="domain-link" href="https://campus.edu.pl"><span class="domain-dot"></span><span class="domain-host">campus.edu.pl</span></a></li>
+                    <li><a class="domain-link" href="https://atest.edu.pl"><span class="domain-dot"></span><span class="domain-host">atest.edu.pl</span></a></li>
+                    <li><a class="domain-link" href="https://czarymary.edu.pl"><span class="domain-dot"></span><span class="domain-host">czarymary.edu.pl</span></a></li>
+                    <li><a class="domain-link" href="https://palety.edu.pl"><span class="domain-dot"></span><span class="domain-host">palety.edu.pl</span></a></li>
+                    <li><a class="domain-link" href="https://bistro.edu.pl"><span class="domain-dot"></span><span class="domain-host">bistro.edu.pl</span></a></li>
+                    <li><a class="domain-link" href="https://radosc.edu.pl"><span class="domain-dot"></span><span class="domain-host">radosc.edu.pl</span></a></li>
+                    <li><a class="domain-link" href="https://kalendarzadwentowy.edu.pl"><span class="domain-dot"></span><span class="domain-host">kalendarzadwentowy.edu.pl</span></a></li>
+                    <li><a class="domain-link" href="https://lan.edu.pl"><span class="domain-dot"></span><span class="domain-host">lan.edu.pl</span></a></li>
+                    <li><a class="domain-link" href="https://wws.edu.pl"><span class="domain-dot"></span><span class="domain-host">wws.edu.pl</span></a></li>
+                    <li><a class="domain-link" href="https://elwro24.pl"><span class="domain-dot"></span><span class="domain-host">elwro24.pl</span></a></li>
+                    <li><a class="domain-link" href="https://deepersense.pl"><span class="domain-dot"></span><span class="domain-host">deepersense.pl</span></a></li>
+                    <li><a class="domain-link" href="https://gieldowy-wizjer.pl"><span class="domain-dot"></span><span class="domain-host">gieldowy-wizjer.pl</span></a></li>
+                    <li><a class="domain-link" href="https://make-it.net.pl"><span class="domain-dot"></span><span class="domain-host">make-it.net.pl</span></a></li>
+                    <li><a class="domain-link" href="https://solidarnosc25.pl"><span class="domain-dot"></span><span class="domain-host">solidarnosc25.pl</span></a></li>
+                    <li><a class="domain-link" href="https://omnibusik.pl"><span class="domain-dot"></span><span class="domain-host">omnibusik.pl</span></a></li>
+                    <li><a class="domain-link" href="https://orchidtheband.pl"><span class="domain-dot"></span><span class="domain-host">orchidtheband.pl</span></a></li>
+                    <li><a class="domain-link" href="https://beam-djak.pl"><span class="domain-dot"></span><span class="domain-host">beam-djak.pl</span></a></li>
+                    <li><a class="domain-link" href="https://romintagoldap.pl"><span class="domain-dot"></span><span class="domain-host">romintagoldap.pl</span></a></li>
+                    <li><a class="domain-link" href="https://lilma.pl"><span class="domain-dot"></span><span class="domain-host">lilma.pl</span></a></li>
+                    <li><a class="domain-link" href="https://grupaindex.pl"><span class="domain-dot"></span><span class="domain-host">grupaindex.pl</span></a></li>
+                    <li><a class="domain-link" href="https://sklepperfekt.pl"><span class="domain-dot"></span><span class="domain-host">sklepperfekt.pl</span></a></li>
+                    <li><a class="domain-link" href="https://e-kidi.pl"><span class="domain-dot"></span><span class="domain-host">e-kidi.pl</span></a></li>
+                    <li><a class="domain-link" href="https://napy.cfolks.pl"><span class="domain-dot"></span><span class="domain-host">napy.cfolks.pl</span></a></li>
+                    <li><a class="domain-link" href="https://wizytowkinaplista.pl"><span class="domain-dot"></span><span class="domain-host">wizytowkinaplista.pl</span></a></li>
+                    <li><a class="domain-link" href="https://pomocwkartach.pl"><span class="domain-dot"></span><span class="domain-host">pomocwkartach.pl</span></a></li>
+                    <li><a class="domain-link" href="https://oceloty.pl"><span class="domain-dot"></span><span class="domain-host">oceloty.pl</span></a></li>
+                    <li><a class="domain-link" href="https://topgear.net.pl"><span class="domain-dot"></span><span class="domain-host">topgear.net.pl</span></a></li>
+                    <li><a class="domain-link" href="https://palacsorkwity.pl"><span class="domain-dot"></span><span class="domain-host">palacsorkwity.pl</span></a></li>
+                    <li><a class="domain-link" href="https://emulek.com.pl"><span class="domain-dot"></span><span class="domain-host">emulek.com.pl</span></a></li>
+                    <li><a class="domain-link" href="https://diatransport.pl"><span class="domain-dot"></span><span class="domain-host">diatransport.pl</span></a></li>
+                    <li><a class="domain-link" href="https://camping-zamek.pl"><span class="domain-dot"></span><span class="domain-host">camping-zamek.pl</span></a></li>
+                    <li><a class="domain-link" href="https://zamek-moszna.info.pl"><span class="domain-dot"></span><span class="domain-host">zamek-moszna.info.pl</span></a></li>
+                    <li><a class="domain-link" href="https://indespair.pl"><span class="domain-dot"></span><span class="domain-host">indespair.pl</span></a></li>
+                    <li><a class="domain-link" href="https://klockipico.pl"><span class="domain-dot"></span><span class="domain-host">klockipico.pl</span></a></li>
+                    <li><a class="domain-link" href="https://www.positive.net.pl"><span class="domain-dot"></span><span class="domain-host">positive.net.pl</span></a></li>
+                    <li><a class="domain-link" href="https://www.mstbudownictwo.pl"><span class="domain-dot"></span><span class="domain-host">mstbudownictwo.pl</span></a></li>
+                    <li><a class="domain-link" href="https://www.kwiatowypylek.pl"><span class="domain-dot"></span><span class="domain-host">kwiatowypylek.pl</span></a></li>
+                    <li><a class="domain-link" href="https://www.sklepowad.pl"><span class="domain-dot"></span><span class="domain-host">sklepowad.pl</span></a></li>
+                    <li><a class="domain-link" href="https://www.rodozja.pl"><span class="domain-dot"></span><span class="domain-host">rodozja.pl</span></a></li>
+                    <li><a class="domain-link" href="https://www.eurotoner.pl"><span class="domain-dot"></span><span class="domain-host">eurotoner.pl</span></a></li>
+                    <li><a class="domain-link" href="https://www.progresshub.pl"><span class="domain-dot"></span><span class="domain-host">progresshub.pl</span></a></li>
+                    <li><a class="domain-link" href="https://www.am-pur.pl"><span class="domain-dot"></span><span class="domain-host">am-pur.pl</span></a></li>
+                    <li><a class="domain-link" href="https://www.turit.pl"><span class="domain-dot"></span><span class="domain-host">turit.pl</span></a></li>
+                    <li><a class="domain-link" href="https://www.przeprowadzki-transport.bialystok.pl"><span class="domain-dot"></span><span class="domain-host">przeprowadzki-transport.bialystok.pl</span></a></li>
+                    <li><a class="domain-link" href="https://rmedica.pl"><span class="domain-dot"></span><span class="domain-host">rmedica.pl</span></a></li>
+                    <li><a class="domain-link" href="https://zdrowiezsoku.pl"><span class="domain-dot"></span><span class="domain-host">zdrowiezsoku.pl</span></a></li>
+                    <li><a class="domain-link" href="https://telmed.net.pl"><span class="domain-dot"></span><span class="domain-host">telmed.net.pl</span></a></li>
+                    <li><a class="domain-link" href="https://2metryzdrowia.pl"><span class="domain-dot"></span><span class="domain-host">2metryzdrowia.pl</span></a></li>
+                    <li><a class="domain-link" href="https://solmed.com.pl"><span class="domain-dot"></span><span class="domain-host">solmed.com.pl</span></a></li>
+                    <li><a class="domain-link" href="https://duo-med.pl"><span class="domain-dot"></span><span class="domain-host">duo-med.pl</span></a></li>
+                    <li><a class="domain-link" href="https://fitzdrowie.pl"><span class="domain-dot"></span><span class="domain-host">fitzdrowie.pl</span></a></li>
+                    <li><a class="domain-link" href="https://samozdrowie.info.pl"><span class="domain-dot"></span><span class="domain-host">samozdrowie.info.pl</span></a></li>
+                    <li><a class="domain-link" href="https://ebaza.com.pl"><span class="domain-dot"></span><span class="domain-host">ebaza.com.pl</span></a></li>
+                    <li><a class="domain-link" href="https://matter.com.pl"><span class="domain-dot"></span><span class="domain-host">matter.com.pl</span></a></li>
+                    <li><a class="domain-link" href="https://muonline.org.pl"><span class="domain-dot"></span><span class="domain-host">muonline.org.pl</span></a></li>
+                    <li><a class="domain-link" href="https://fotmar.com.pl"><span class="domain-dot"></span><span class="domain-host">fotmar.com.pl</span></a></li>
+                    <li><a class="domain-link" href="https://homewood.com.pl"><span class="domain-dot"></span><span class="domain-host">homewood.com.pl</span></a></li>
+                    <li><a class="domain-link" href="https://info.xce.pl"><span class="domain-dot"></span><span class="domain-host">info.xce.pl</span></a></li>
+                    <li><a class="domain-link" href="https://aletorcik.pl"><span class="domain-dot"></span><span class="domain-host">aletorcik.pl</span></a></li>
+                    <li><a class="domain-link" href="https://shophurt.pl"><span class="domain-dot"></span><span class="domain-host">shophurt.pl</span></a></li>
+                    <li><a class="domain-link" href="https://ecreativa.pl"><span class="domain-dot"></span><span class="domain-host">ecreativa.pl</span></a></li>
+                    <li><a class="domain-link" href="https://zamowmeble.pl"><span class="domain-dot"></span><span class="domain-host">zamowmeble.pl</span></a></li>
+                    <li><a class="domain-link" href="https://sportowywroclaw.eu"><span class="domain-dot"></span><span class="domain-host">sportowywroclaw.eu</span></a></li>
+                    <li><a class="domain-link" href="https://zyczeniaurodzinowe.eu"><span class="domain-dot"></span><span class="domain-host">zyczeniaurodzinowe.eu</span></a></li>
+                    <li><a class="domain-link" href="https://zenit24.eu"><span class="domain-dot"></span><span class="domain-host">zenit24.eu</span></a></li>
+                    <li><a class="domain-link" href="https://music2give.eu"><span class="domain-dot"></span><span class="domain-host">music2give.eu</span></a></li>
+                    <li><a class="domain-link" href="https://medyczny-blog.eu"><span class="domain-dot"></span><span class="domain-host">medyczny-blog.eu</span></a></li>
+                </ul>
+            </section>
+        </aside>
+    </main>
+
+    <footer class="footer">
+        <span>Tryb: <strong>ciemny motyw</strong>, responsywny układ, lista domen w formie przewijalnej listy.</span>
+        <span class="footer-badge">HTML + CSS, bez zewnętrznych bibliotek</span>
+    </footer>
+</div>
+</body>
+</html>
